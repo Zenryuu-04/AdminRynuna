@@ -38,6 +38,213 @@
             font-weight: 700;
         }
 
+         /* -----------------------------------------------------------
+           LOGIN PAGE STYLING
+        ----------------------------------------------------------- */
+        #login-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--rynuna-cream) 0%, #FCE4EC 100%);
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 2000;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .login-card {
+            background: var(--rynuna-white);
+            width: 1000px;
+            max-width: 100%;
+            height: 600px;
+            display: flex;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(74, 59, 50, 0.15);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            animation: zoomIn 0.8s ease;
+        }
+
+        /* Sisi Kiri Login (Branding) */
+        .login-left {
+            flex: 1;
+            background: linear-gradient(rgba(74, 59, 50, 0.7), rgba(74, 59, 50, 0.7)), 
+                        url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            text-align: center;
+            color: var(--rynuna-white);
+        }
+
+        .login-left img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--rynuna-pink);
+            margin-bottom: 25px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .login-left h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--rynuna-pink);
+        }
+
+        .login-left p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 350px;
+        }
+
+        /* Sisi Kanan Login (Form) */
+        .login-right {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: var(--rynuna-white);
+        }
+
+        .login-right h2 {
+            font-size: 2.2rem;
+            color: var(--rynuna-dark);
+            margin-bottom: 10px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .login-right p {
+            color: var(--rynuna-gray);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .form-group-login {
+            margin-bottom: 20px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .form-group-login label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--rynuna-gray);
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--rynuna-pink-deep);
+        }
+
+        .input-icon-wrapper .input-login {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1.5px solid rgba(212, 111, 138, 0.2);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: var(--rynuna-bg);
+        }
+
+        .input-icon-wrapper .input-login:focus {
+            border-color: var(--rynuna-pink-dark);
+            background-color: var(--rynuna-white);
+            box-shadow: 0 0 0 4px rgba(255, 209, 220, 0.3);
+        }
+
+        .btn-toggle-pass {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--rynuna-gray);
+            border: none;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-login-action {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(to right, var(--rynuna-pink-dark), var(--rynuna-pink-deep));
+            color: var(--rynuna-white);
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .btn-login-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 111, 138, 0.3);
+        }
+
+        .btn-login-action:active {
+            transform: translateY(0);
+        }
+
+        /* ripple effect simulator */
+        .btn-login-action::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: -100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .btn-login-action:hover::after {
+            left: 100%;
+        }
+
+        .login-error-msg {
+            color: #d32f2f;
+            background-color: #ffebee;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: none;
+            border-left: 4px solid #d32f2f;
+        }
+
+        /* -----------------------------------------------------------
+           DASHBOARD SECTION (HIDDEN BY DEFAULT)
+        ----------------------------------------------------------- */
+        #main-app-section {
+            display: none; /* Disembunyikan sampai login */
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
         /* Sidebar Styling */
         .sidebar {
             width: 280px;
@@ -171,6 +378,10 @@
             padding: 10px 20px;
             border-radius: 12px;
             transition: all 0.2s ease;
+            height: 58px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
         }
 
         .btn-rynuna-primary:hover {
@@ -185,6 +396,11 @@
             font-weight: 600;
             padding: 10px 20px;
             border-radius: 12px;
+            height: 58px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-rynuna-secondary:hover {
@@ -276,6 +492,81 @@
 </head>
 <body>
 
+<!-- 1. LOGIN SECTION -->
+    <section id="login-section">
+        <div class="login-card">
+            <!-- Sisi Kiri (Branding) -->
+            <div class="login-left">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=150&auto=format&fit=crop&q=80" alt="Logo Rynuna">
+                <h1>Rynuna Cake</h1>
+                <p>Dashboard Admin Terintegrasi. Kelola stok, pesanan, dan analisis bisnis dalam satu ekosistem modern.</p>
+                <div class="mt-4">
+                    <span class="badge rounded-pill border px-3 py-2" style="background: rgba(255,255,255,0.1);">
+                        <i class="fa-solid fa-shield-halved me-1 text-warning"></i> Secure Admin Access
+                    </span>
+                </div>
+            </div>
+            <!-- Sisi Kanan (Form) -->
+            <div class="login-right">
+                <div class="mb-4 d-md-none text-center">
+                    <h3 style="color: var(--rynuna-pink-deep);">Rynuna Dashboard</h3>
+                </div>
+                <h2>Selamat Datang</h2>
+                <p>Silakan login untuk mengakses Dashboard Admin.</p>
+                
+                <div class="login-error-msg" id="login-error">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i> Username atau Password salah!
+                </div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group-login">
+                        <label>Username / Email</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" class="input-login" id="username" placeholder="Masukkan username" required>
+                        </div>
+                    </div>
+                    <div class="form-group-login">
+                        <label>Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" class="input-login" id="password" placeholder="Masukkan password" required>
+                            <button type="button" class="btn-toggle-pass" onclick="togglePassword()">
+                                <i class="fa-solid fa-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4 animation-fadeInUp" style="animation-delay: 1.4s;">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label small" for="rememberMe">Ingat Saya</label>
+                        </div>
+                        <a href="#" class="small text-decoration-none" style="color: var(--rynuna-pink-deep);">Lupa password?</a>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-rynuna-secondary" onclick="resetLoginForm()">Reset</button>
+                        <button type="submit" class="btn-login-action d-flex align-items-center justify-content-center" id="btnLogin">
+                            <div class="loading-spinner" id="loginLoading"></div>
+                            <span>Login</span>
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4 pt-3 border-top small text-muted">
+                    &copy; 2026 Rynuna Patisserie &amp; Cakes. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MAIN APPLICATION DASHBOARD (Disembunyikan awalnya) -->
+    <main id="main-app-section">
+
+    <!-- Sidebar Backdrop Overlay -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
     <!-- Sidebar Menu -->
     <div class="sidebar" id="sidebar">
         <div class="sidebar-brand">
@@ -299,7 +590,7 @@
                 <i class="fa-solid fa-shopping-basket"></i> Kasir &amp; Pesanan
             </a>
             <a href="#" class="menu-item" onclick="switchSection('stok', this)">
-                <i class="fa-solid fa-boxes-stacked"></i> Kontrol Stok
+                <i class="fa-solid fa-boxes-stacked"></i> Kelola Stok
             </a>
             <a href="#" class="menu-item" onclick="switchSection('laporan', this)">
                 <i class="fa-solid fa-file-invoice-dollar"></i> Laporan Keuangan
@@ -308,8 +599,15 @@
                 <i class="fa-solid fa-database"></i> Arsitektur &amp; DB
             </a>
         </div>
+
+        <div class="sidebar-menu mt-auto border-top pt-3">
+                <a href="#" class="menu-item text-danger" onclick="confirmLogout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </div>
+
         <div class="px-4 py-3 border-top mt-auto text-center" style="font-size: 0.8rem; color: var(--rynuna-gray);">
-            <p class="mb-0">v2.1 - Sistem Terintegrasi</p>
+            <p class="mb-0">DASHBOARD ADMIN</p>
             <strong style="color: var(--rynuna-pink-deep);">Rynuna Cake &amp; Patisserie</strong>
         </div>
     </div>
@@ -1178,6 +1476,111 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
+
+        // -----------------------------------------------------------
+        // 1. LOGIN & AUTH LOGIC
+        // -----------------------------------------------------------
+        const ADMIN_CREDENTIALS = { user: "admin", pass: "admin123" };
+
+        function checkAuthStatus() {
+            const isLoggedIn = localStorage.getItem("rynuna_isLoggedIn");
+            if (isLoggedIn === "true") {
+                showDashboard();
+            } else {
+                showLoginPage();
+            }
+        }
+
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                toggleIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passInput.type = "password";
+                toggleIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const remember = document.getElementById('rememberMe').checked;
+            const btn = document.getElementById('btnLogin');
+            const loading = document.getElementById('loginLoading');
+            const errorMsg = document.getElementById('login-error');
+
+            // Reset UI
+            errorMsg.style.display = 'none';
+            btn.disabled = true;
+            loading.style.display = 'block';
+
+            // Simulasi loading 1.5 detik
+            setTimeout(() => {
+                if (user === ADMIN_CREDENTIALS.user && pass === ADMIN_CREDENTIALS.pass) {
+                    localStorage.setItem("rynuna_isLoggedIn", "true");
+                    if (remember) localStorage.setItem("rynuna_remembered", "true");
+                    showDashboard();
+                } else {
+                    errorMsg.style.display = 'block';
+                    btn.disabled = false;
+                    loading.style.display = 'none';
+                }
+            }, 1200);
+        }
+
+        function resetLoginForm() {
+            document.getElementById('loginForm').reset();
+            document.getElementById('login-error').style.display = 'none';
+        }
+
+        function showDashboard() {
+            const loginSection = document.getElementById('login-section');
+            const appSection = document.getElementById('main-app-section');
+
+            // Animasi transisi
+            loginSection.style.transform = 'scale(0.8)';
+            loginSection.style.opacity = '0';
+            
+            setTimeout(() => {
+                loginSection.style.display = 'none';
+                appSection.style.display = 'block';
+                setTimeout(() => {
+                    appSection.style.opacity = '1';
+                    // Trigger animasi stat cards satu per satu
+                    animateStatCards();
+                    // Load data & charts
+                    initApp();
+                }, 50);
+            }, 600);
+        }
+
+        function animateStatCards() {
+            const cards = document.querySelectorAll('.card-stat');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('animate-in');
+                }, index * 150); // Delay antar kartu 150ms
+            });
+        }
+
+        function showLoginPage() {
+            document.getElementById('main-app-section').style.display = 'none';
+            document.getElementById('login-section').style.display = 'flex';
+            document.getElementById('login-section').style.opacity = '1';
+            document.getElementById('login-section').style.transform = 'scale(1)';
+            resetLoginForm();
+        }
+
+        function confirmLogout() {
+            if (confirm("Apakah Anda yakin ingin keluar dari sistem Admin Rynuna?")) {
+                localStorage.removeItem("rynuna_isLoggedIn");
+                showLoginPage();
+            }
+        }
+
         // === DATABASE STATE (IN-MEMORY SIMULATOR DATABASE) ===
         let products = [
             { id: 1, name: 'Red Velvet Supreme Cake', category: 'Premium Cakes', price: 285000, stock: 12, min_stock: 4, image: 'https://images.unsplash.com/photo-1586985289688-ca9cf49d3ad3?w=300&auto=format&fit=crop&q=80' },
@@ -2139,6 +2542,10 @@
                 showNotification(`Pesan baru dari website (${virtualOrderNumber}) berhasil ditarik otomatis!`, '📥');
             }, 1200);
         }
+        
+    document.addEventListener("DOMContentLoaded", checkAuthStatus);
+
     </script>
+    </main>
 </body>
 </html>
